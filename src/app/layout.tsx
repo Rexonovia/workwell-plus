@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Outfit } from "next/font/google";
+import { AppProvider } from "@/context/AppContext";
+import { PageTransition } from "@/components/Transitions";
 import "./globals.css";
 
 const inter = Inter({
@@ -24,10 +26,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${inter.variable} ${outfit.variable} antialiased`}
-      >
-        {children}
+      <body className={`${inter.variable} ${outfit.variable} antialiased`}>
+        <AppProvider>
+          <PageTransition>
+            {children}
+          </PageTransition>
+        </AppProvider>
       </body>
     </html>
   );
